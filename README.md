@@ -18,7 +18,7 @@
 
 ---
 
-这是一个给你电脑上的绝区零一条龙 [一条龙助手](https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon) 用的插件。装好以后，它会从大世界打开快捷手册，进入“拟真鏖战试炼”，按你在插件设置里选好的玩法走完整套流程。**开始、停止和自动战斗都沿用一条龙原有的设置，不需要再加任何快捷键。**
+这是一个给绝区零一条龙 [一条龙助手](https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon) 用的插件。装好以后，它会从大世界打开快捷手册，进入“拟真鏖战试炼”，按你在插件设置里选好的玩法走完整套流程。**开始、停止和自动战斗都沿用一条龙原有的设置，不需要再加任何快捷键。**
 
 ## ✨ 功能
 
@@ -27,7 +27,7 @@
 - 🖱️ **看懂当前按钮**：右下角是“开始挑战”还是“继续挑战”，按实际画面点。
 - 🤖 **自动战斗**：进入战斗后调用一条龙当前的自动战斗配置。
 - 🔁 **自动下一层**：胜利结算出现“下一层”就点，继续下一场。
-- 🛑 **会停也会收手**：失败不重播，停止时一定关闭自动战斗；看不懂的画面不乱点。
+- 🛑 **会停也会收手**：失败不重播，停止时关闭自动战斗。
 
 ## 📦 安装
 
@@ -73,16 +73,6 @@
 - 胜利出现“挑战结果”页，右下角有 **下一层** → 自动点击，继续下一场。
 - 角色阵亡出现倒计时（撤退 / 重播 / 分析）→ 点 **撤退** 到失败结算后停下，不点“重播”重复消耗时间。
 - 失败结算没有“下一层”，不会误点；超时或识别不到按钮会说明卡在哪一步。
-
-## 📸 页面预览
-
-| 快捷手册 → 作战 | 选择玩法 |
-| :---: | :---: |
-| ![快捷手册中的两个玩法卡片](simulated_deadly_trial/assets/readme/handbook.webp) | ![两个玩法的入口](simulated_deadly_trial/assets/readme/mode-select.webp) |
-| **继续挑战的大厅** | **胜利结算的“下一层”** |
-| ![继续挑战大厅](simulated_deadly_trial/assets/readme/lobby-continue.webp) | ![胜利结算与下一层](simulated_deadly_trial/assets/readme/victory-next.webp) |
-| **继续挑战带出的已有队伍** | **自动接手后的战斗** |
-| ![已有队伍可直接开始战斗](simulated_deadly_trial/assets/readme/team-continue.webp) | 启动一条龙当前自动战斗配置，插件不另配角色或技能，也不新增按键。 |
 
 ## 🔁 它按什么顺序做事
 
@@ -131,12 +121,6 @@
 
 </details>
 
-<details>
-<summary><b>从哪里看更口语化的步骤？</b></summary>
-
-[文字版使用说明](使用说明.txt) 按新手操作顺序写了一遍，不需要理解代码术语。
-
-</details>
 
 ## 🛠 开发
 
@@ -151,16 +135,6 @@ tests/                             离线测试，不需要游戏
 scripts/                           结构检查、ZIP 打包
 .github/workflows/                 GitHub 自动校验与 Release
 ```
-
-使用本机一条龙的 Python 运行检查：
-
-```powershell
-& 'D:\JQL1.0\.venv\Scripts\python.exe' -m unittest discover -s tests -v
-& 'D:\JQL1.0\.venv\Scripts\python.exe' scripts\validate_plugin.py
-& 'D:\JQL1.0\.venv\Scripts\python.exe' scripts\build_plugin.py
-```
-
-**只改插件文件，不要改一条龙本体。** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。自动打包时，GitHub 工作流会把仓库的地址填进安装包里的作者主页。
 
 ## ⚠️ 免责声明
 - 本插件90%的代码都是由AI书写。
