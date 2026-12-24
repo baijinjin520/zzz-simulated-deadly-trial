@@ -2,13 +2,13 @@
   "id": "simulated_deadly_trial",
   "name": "拟真鏖战试炼",
   "summary": "从快捷手册进入拟真鏖战试炼或鏖战试炼：狂澜，按右下角开始或继续挑战，使用一条龙自动战斗并在结算后进入下一层。",
-  "version": "0.1.3",
-  "versionCode": 4,
+  "version": "0.1.4",
+  "versionCode": 5,
   "author": {
-    "name": "本地用户（公开前请改成你的署名）",
-    "url": "https://github.com/"
+    "name": "baijinjin520",
+    "url": "https://github.com/baijinjin520"
   },
-  "homepage": "https://github.com/",
+  "homepage": "https://github.com/baijinjin520/zzz-simulated-deadly-trial",
   "cover": "assets/cover.webp",
   "risk": [
     "automation",

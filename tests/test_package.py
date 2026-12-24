@@ -10,6 +10,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "simulated_deadly_trial"
+AUTHOR_URL = "https://github.com/baijinjin520"
+REPO_URL = f"{AUTHOR_URL}/zzz-simulated-deadly-trial"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -27,15 +29,40 @@ class PackageTest(unittest.TestCase):
         self.assertTrue(cover)
         self.assertTrue((PACKAGE / cover).is_file())
 
+    def test_manifest_has_real_author_and_homepage(self) -> None:
+        manifest = json.loads((PACKAGE / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual("baijinjin520", manifest["author"]["name"])
+        self.assertEqual(AUTHOR_URL, manifest["author"]["url"])
+        self.assertEqual(REPO_URL, manifest["homepage"])
+        self.assertNotIn("公开前请改", json.dumps(manifest, ensure_ascii=False))
+
+    def test_risk_tags_match_declared_capabilities(self) -> None:
+        manifest = json.loads((PACKAGE / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual({"automation", "ocr"}, set(manifest["risk"]))
+
     def test_readme_local_images_exist(self) -> None:
-        text = (ROOT / "README.md").read_text(encoding="utf-8")
-        paths = re.findall(r'src="([^"]+)"', text)
-        paths += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
-        local_images = [path for path in paths if not path.startswith("https://")]
-        self.assertTrue(local_images)
-        self.assertTrue(all(path.endswith(".webp") for path in local_images))
-        for path in local_images:
-            self.assertTrue((ROOT / path).is_file(), path)
+        for readme, base in ((ROOT / "README.md", ROOT), (PACKAGE / "README.md", PACKAGE)):
+            text = readme.read_text(encoding="utf-8")
+            paths = re.findall(r'src="([^"]+)"', text)
+            paths += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+            local_images = [path for path in paths if not path.startswith("https://")]
+            self.assertTrue(local_images)
+            self.assertTrue(all(path.endswith(".webp") for path in local_images))
+            for path in local_images:
+                self.assertTrue((base / path).is_file(), f"{readme}: {path}")
+
+    def test_usage_guides_are_in_sync(self) -> None:
+        public = (ROOT / "使用说明.txt").read_text(encoding="utf-8")
+        packaged = (PACKAGE / "使用说明.txt").read_text(encoding="utf-8")
+        self.assertEqual(public, packaged)
+
+    def test_public_docs_have_no_machine_paths_or_placeholders(self) -> None:
+        for readme in (ROOT / "README.md", PACKAGE / "README.md"):
+            for forbidden in ("D:\\JQL1.0", "D:\\DFYZZZ", "本地用户", "公开前请改"):
+                self.assertNotIn(forbidden, readme.read_text(encoding="utf-8"), readme)
+        for usage in (ROOT / "使用说明.txt", PACKAGE / "使用说明.txt"):
+            for forbidden in ("D:\\JQL1.0", "D:\\DFYZZZ"):
+                self.assertNotIn(forbidden, usage.read_text(encoding="utf-8"), usage)
 
     def test_modes_are_exactly_the_two_required_choices(self) -> None:
         self.assertEqual(

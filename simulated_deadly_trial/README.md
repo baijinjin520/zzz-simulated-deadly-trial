@@ -29,6 +29,8 @@
 - 🔁 **自动下一层**：胜利结算出现“下一层”就点，继续下一场。
 - 🛑 **会停也会收手**：失败不重播，停止时一定关闭自动战斗；看不懂的画面不乱点。
 
+本插件会使用 OCR 解析游戏画面并模拟点击，插件市场的风险标签为 `automation`、`ocr`。
+
 ## 📦 安装
 
 1. 打开一条龙，在 **插件管理 → 导入 ZIP** 里选择 [`simulated_deadly_trial.zip`](https://github.com/baijinjin520/zzz-simulated-deadly-trial/releases/latest/download/simulated_deadly_trial.zip)。
@@ -97,10 +99,10 @@
 
 ## 🧪 验证情况
 
-- 10 项离线测试通过：文字匹配、按钮优先级、安装包身份、画面坐标范围和 README 图片路径等。
+- 离线测试覆盖文字匹配、按钮优先级、手动编队保护、安装包身份、画面坐标范围和文档完整性等。
 - 用真实游戏截图核对过：两个玩法名称、前往、开始/继续挑战、开始战斗、下一层、失败提示、失败倒计时。
-- 在一条龙里真实运行过“继续挑战”路径，日志显示连续完成 4 次“下一层”并进入第 5 层。
 - “开始挑战”的空队伍路径按截图做了模拟：插件会等待手动选人，不自动点击“开始战斗”。“狂澜”走同一套识别逻辑，仍欢迎在实际游戏中继续反馈。
+- **尚未完成覆盖完整通关的实机回归。** 自动点击、OCR 和不同加载速度仍需在实际的一条龙环境中持续验证。
 
 ## ❓ 常见问题
 
@@ -148,33 +150,36 @@ simulated_deadly_trial/            可安装的插件根目录
 ├── screen_info/                  插件自己的画面区域
 └── assets/                       封面与 README 截图（已去掉账号编号）
 tests/                             离线测试，不需要游戏
-scripts/                           结构检查、ZIP 打包
 .github/workflows/                 GitHub 自动校验与 Release
 ```
 
-使用本机一条龙的 Python 运行检查：
+开发和发布使用模板指定的 [官方插件工具](https://github.com/OneDragon-Anyone/plugin-tools)。在仓库根目录执行：
 
 ```powershell
-& 'D:\JQL1.0\.venv\Scripts\python.exe' -m unittest discover -s tests -v
-& 'D:\JQL1.0\.venv\Scripts\python.exe' scripts\validate_plugin.py
-& 'D:\JQL1.0\.venv\Scripts\python.exe' scripts\build_plugin.py
+python -m pip install pyyaml
+python -m unittest discover -s tests -v
+git clone --depth 1 --branch v1 https://github.com/OneDragon-Anyone/plugin-tools.git .plugin-tools
+python .plugin-tools/scripts/validate_plugin.py --repo . --strict
+python .plugin-tools/scripts/build_zip.py --repo . --out dist
+python .plugin-tools/scripts/validate_plugin.py --zip dist/simulated_deadly_trial.zip
 ```
 
-**只改插件文件，不要改一条龙本体。** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。自动打包时，GitHub 工作流会把仓库的地址填进安装包里的作者主页。
+**只改插件文件，不要改一条龙本体。** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。作者、主页等信息以包内的 `plugin.json` 为准，不再由发布工作流临时改写。
 
 ### 更新版本
 
 1. 修改 `simulated_deadly_trial/plugin.json` 的 `version`，每次把 `versionCode` 加 1。
-2. 提交并推送。
-3. 推送对应标签（例如 `v0.1.3`）。`Release plugin` 工作流会检查、打包并上传 ZIP 到 GitHub Releases。
+2. 通过离线测试、官方严格校验和 ZIP 校验后，提交并推送 `main`。
+3. 推送与版本一致的新标签（例如 `v0.1.4`）。官方 `Release Plugin` 工作流会再校验、打包并发布 ZIP。不要移动已有标签，也不要手工覆盖已发布附件；需要修改时发布更高版本。
 
 ## ⚠️ 免责声明
 
 - 本插件仅供学习交流和自动化体验，使用本工具产生的一切风险由使用者自行承担。
+- 本插件使用 OCR 和自动点击；这些能力在插件市场的风险标签中会明确标出。
 - 游戏自动化可能违反游戏运营规则；是否使用以及后果由你自行判断。
 - 插件不改游戏文件，不绕过游戏限制，也不内置任何交易或代练功能。
 - 截图只用于说明界面识别，公开的图片已遮住右下角账号编号。
 
 ## 📄 许可证
 
-[MIT](LICENSE) © 2026 simulated_deadly_trial contributors
+[MIT](https://github.com/baijinjin520/zzz-simulated-deadly-trial/blob/main/LICENSE) © 2026 simulated_deadly_trial contributors
