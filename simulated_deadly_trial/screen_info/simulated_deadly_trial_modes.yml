@@ -1,0 +1,35 @@
+screen_id: simulated_trial_modes
+screen_name: 拟真鏖战试炼-玩法选择
+app_id: simulated_deadly_trial
+pc_alt: false
+area_list:
+  - area_name: 拟真-卡片
+    pc_rect: [1180, 200, 1740, 500]
+  - area_name: 拟真-文字
+    pc_rect: [1270, 490, 1750, 580]
+    text: 拟真鏖战试炼
+    lcs_percent: 0.7
+  - area_name: 狂澜-卡片
+    pc_rect: [1180, 600, 1760, 870]
+  - area_name: 狂澜-文字
+    pc_rect: [1270, 875, 1780, 980]
+    text: 鏖战试炼：狂澜
+    lcs_percent: 0.7
+  - area_name: 右下角操作区
+    pc_rect: [1600, 985, 1800, 1065]
+  - area_name: 挑战结果-信息区
+    pc_rect: [700, 120, 1800, 470]
+  - area_name: 手册-拟真标题
+    pc_rect: [500, 350, 780, 470]
+    text: 拟真鏖战试炼
+    lcs_percent: 0.65
+  - area_name: 手册-狂澜标题
+    pc_rect: [500, 590, 860, 710]
+    text: 鏖战试炼：狂澜
+    lcs_percent: 0.65
+  - area_name: 手册-拟真前往
+    pc_rect: [1380, 460, 1580, 560]
+  - area_name: 手册-狂澜前往
+    pc_rect: [1380, 700, 1580, 800]
+  - area_name: 前往确认-按钮区
+    pc_rect: [900, 500, 1400, 760]

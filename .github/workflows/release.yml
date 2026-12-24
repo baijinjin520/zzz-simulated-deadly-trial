@@ -1,0 +1,58 @@
+name: Release plugin
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check version and tag
+        run: |
+          python -m pip install pyyaml
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from urllib.parse import quote
+
+          path = Path('simulated_deadly_trial/plugin.json')
+          manifest = json.loads(path.read_text(encoding='utf-8'))
+          owner, repo = os.environ['GITHUB_REPOSITORY'].split('/', 1)
+          manifest['author'] = {
+              'name': owner,
+              'url': f'https://github.com/{quote(owner)}',
+          }
+          manifest['homepage'] = f'https://github.com/{quote(owner)}/{quote(repo)}'
+          path.write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          print('已按 GitHub 仓库填写作者主页：', manifest['homepage'])
+          PY
+          python scripts/validate_plugin.py --release
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          version = json.loads(Path('simulated_deadly_trial/plugin.json').read_text(encoding='utf-8'))['version']
+          expected = 'v' + version
+          actual = os.environ['GITHUB_REF_NAME']
+          if actual != expected:
+              raise SystemExit(f'标签 {actual} 与插件版本 {expected} 不一致')
+          print(f'版本与标签一致：{actual}')
+          PY
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Build importable ZIP
+        run: python scripts/build_plugin.py
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/simulated_deadly_trial.zip --title "${{ github.ref_name }}" --generate-notes
