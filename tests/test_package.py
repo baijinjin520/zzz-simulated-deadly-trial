@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -22,6 +23,19 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(const.APP_NAME, manifest["name"])
         self.assertEqual(PACKAGE.name, const.APP_ID)
         self.assertGreaterEqual(manifest["versionCode"], 1)
+        cover = manifest.get("cover")
+        self.assertTrue(cover)
+        self.assertTrue((PACKAGE / cover).is_file())
+
+    def test_readme_local_images_exist(self) -> None:
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        paths = re.findall(r'src="([^"]+)"', text)
+        paths += re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
+        local_images = [path for path in paths if not path.startswith("https://")]
+        self.assertTrue(local_images)
+        self.assertTrue(all(path.endswith(".webp") for path in local_images))
+        for path in local_images:
+            self.assertTrue((ROOT / path).is_file(), path)
 
     def test_modes_are_exactly_the_two_required_choices(self) -> None:
         self.assertEqual(

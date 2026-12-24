@@ -23,8 +23,8 @@
 ### 只通过网页发布安装包
 
 1. 在仓库首页右侧找到 **Releases**，点 **Create a new release**（没有侧栏时可在浏览器地址末尾加上 `/releases/new`）。
-2. 在 **Choose a tag** 输入 `v0.1.2`，选 **Create new tag on publish**；Target 保持 `main`。
-3. Release title 填 `v0.1.2`。
+2. 在 **Choose a tag** 输入 `v0.1.3`，选 **Create new tag on publish**；Target 保持 `main`。
+3. Release title 填 `v0.1.3`。
 4. 在 **Attach binaries by dropping them here or selecting them** 下面，选择本机文件：
    `D:\DFYZZZ\zzz-simulated-deadly-trial\dist\simulated_deadly_trial.zip`。
 5. 点绿色 **Publish release**。等一会儿，文件就会出现在 Releases 页面，供别人下载。
@@ -44,17 +44,17 @@
 
 仓库带了两份 GitHub Actions 工作流。推送后，在仓库的 **Actions** 页面应能看到 `Validate plugin` 和 `Release plugin`。
 
-要发布 `0.1.2`：
+要发布 `0.1.3`：
 
-1. 确认 `simulated_deadly_trial\plugin.json` 的 `version` 是 `0.1.2`，`versionCode` 是 3。
+1. 确认 `simulated_deadly_trial\plugin.json` 的 `version` 是 `0.1.3`，`versionCode` 是 4。
 2. 在仓库根目录打开 PowerShell 或 Git Bash，运行：
 
    ```powershell
-   git tag v0.1.2
-   git push origin v0.1.2
+   git tag v0.1.3
+   git push origin v0.1.3
    ```
 
-3. 在 GitHub 仓库的 **Releases** 里等 `v0.1.2` 出现，附件应为 `simulated_deadly_trial.zip`。把这个 ZIP 给一条龙“导入 ZIP”即可，无需自行压缩。
+3. 在 GitHub 仓库的 **Releases** 里等 `v0.1.3` 出现，附件应为 `simulated_deadly_trial.zip`。把这个 ZIP 给一条龙“导入 ZIP”即可，无需自行压缩。
 
 每次发新版都要改 `version`，并把 `versionCode` 加一；标签写成 `v` 加版本号。工作流检查不过时不要手动往 Release 塞 ZIP。
 
