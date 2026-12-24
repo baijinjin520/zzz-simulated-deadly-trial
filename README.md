@@ -148,7 +148,7 @@ python .plugin-tools/scripts/build_zip.py --repo . --out dist
 python .plugin-tools/scripts/validate_plugin.py --zip dist/simulated_deadly_trial.zip
 ```
 
-**只改插件文件，不要改一条龙本体。** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。作者、主页等信息以包内的 `plugin.json` 为准，不再由发布工作流临时改写。发布时先推送 `main`，再推送与 `version` 一致的新标签（例如 `v0.1.4`），由官方 `Release Plugin` 工作流校验、打包并发布 ZIP。不要移动已有标签，也不要手工覆盖已发布附件；需要修改时发布更高版本。
+** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。作者、主页等信息以包内的 `plugin.json` 为准，不再由发布工作流临时改写。发布时先推送 `main`，再推送与 `version` 一致的新标签（例如 `v0.1.4`），由官方 `Release Plugin` 工作流校验、打包并发布 ZIP。不要移动已有标签，也不要手工覆盖已发布附件；需要修改时发布更高版本。
 
 ## ⚠️ 免责声明
 - 本插件90%的代码都是由AI书写。
