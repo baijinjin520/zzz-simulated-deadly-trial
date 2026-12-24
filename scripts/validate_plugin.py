@@ -38,6 +38,7 @@ def validate(release: bool) -> list[str]:
         "const.py",
         "factory.py",
         "plugin.json",
+        "README.md",
         "setting_interface.py",
     )
     for name in required:
