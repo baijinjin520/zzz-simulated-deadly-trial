@@ -4,7 +4,7 @@
 
 # 拟真鏖战试炼
 
-**《绝区零》一条龙第三方插件：选择玩法、自动战斗、结算后连续下一层。**
+**基于《绝区零一条龙》（ZenlessZoneZero-OneDragon）一条龙开发的第三方插件：选择拟真鏖战试炼、自动战斗、结算后连续下一层。**
 
 [![Release](https://img.shields.io/github/v/release/baijinjin520/zzz-simulated-deadly-trial?style=flat-square&label=release&color=orange)](https://github.com/baijinjin520/zzz-simulated-deadly-trial/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/baijinjin520/zzz-simulated-deadly-trial/total?style=flat-square&label=downloads)](https://github.com/baijinjin520/zzz-simulated-deadly-trial/releases)
@@ -18,7 +18,7 @@
 
 ---
 
-这是一个给你电脑上的 [一条龙助手](https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon) 用的插件。装好以后，它会从大世界打开快捷手册，进入“拟真鏖战试炼”，按你在插件设置里选好的玩法走完整套流程。**开始、停止和自动战斗都沿用一条龙原有的设置，不需要再加任何快捷键。**
+这是一个给你电脑上的绝区零一条龙 [一条龙助手](https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon) 用的插件。装好以后，它会从大世界打开快捷手册，进入“拟真鏖战试炼”，按你在插件设置里选好的玩法走完整套流程。**开始、停止和自动战斗都沿用一条龙原有的设置，不需要再加任何快捷键。**
 
 ## ✨ 功能
 
@@ -162,14 +162,8 @@ scripts/                           结构检查、ZIP 打包
 
 **只改插件文件，不要改一条龙本体。** 第三方插件放在 `plugins/<APP_ID>/`，所以一条龙能直接发现它。自动打包时，GitHub 工作流会把仓库的地址填进安装包里的作者主页。
 
-### 更新版本
-
-1. 修改 `simulated_deadly_trial/plugin.json` 的 `version`，每次把 `versionCode` 加 1。
-2. 提交并推送。
-3. 推送对应标签（例如 `v0.1.3`）。`Release plugin` 工作流会检查、打包并上传 ZIP 到 GitHub Releases。
-
 ## ⚠️ 免责声明
-
+- 本插件90%的代码都是由AI书写。
 - 本插件仅供学习交流和自动化体验，使用本工具产生的一切风险由使用者自行承担。
 - 游戏自动化可能违反游戏运营规则；是否使用以及后果由你自行判断。
 - 插件不改游戏文件，不绕过游戏限制，也不内置任何交易或代练功能。
